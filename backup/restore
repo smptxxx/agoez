@@ -1,0 +1,76 @@
+#!/bin/bash
+dateFromServer=$(curl -v --insecure --silent https://google.com/ 2>&1 | grep Date | sed -e 's/< Date: //')
+biji=`date +"%Y-%m-%d" -d "$dateFromServer"`
+red='\e[1;31m'
+green='\e[0;32m'
+NC='\e[0m'
+green() { echo -e "\\033[32;1m${*}\\033[0m"; }
+red() { echo -e "\\033[31;1m${*}\\033[0m"; }
+cd
+MYIP=$(curl -sS ipv4.icanhazip.com)
+cekdata=$(curl -sS https://raw.githubusercontent.com/Ryuchiii02/backup/funny/$InputPass/$InputPass.zip | grep 404 | awk '{print $1}' | cut -d: -f1)
+mkdir /root/backup
+clear
+#
+#Rerechan02
+[[ "$cekdata" = "404" ]] && {
+red "│  [INFO] Data not found / you never backup"
+echo -e "${cyan}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}" | lolcat
+echo ""
+read -n 1 -s -r -p "   Press any key to back on menu"
+menu
+} || {
+echo -e "${cyan}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}" | lolcat
+green "[INFO] Data found for username $InputPass"
+}
+sleep 0.5
+clear
+echo -e "${cyan}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}" | lolcat
+echo -e "$COLOR1${NC} ${COLBG1}             • RESTOR PANEL MENU •             ${NC} $COLOR1$NC"
+echo -e "${cyan}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}" | lolcat
+read -rp "Password File: " -e InputPass
+clear
+sleep 0.5
+clear
+echo -e "${cyan}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}" | lolcat
+echo -e "PROSESING FOR BACKUP DATA ACOUNT IN YOUR VPS
+Please wait a few minutes
+投稿者:れれちゃん02"
+echo -e "${cyan}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}" | lolcat
+wget -q -O /root/backup/backup.zip "https://raw.githubusercontent.com/Ryuchiii02/backup/funny/$InputPass/$InputPass.zip" &> /dev/null
+unzip -P $InputPass /root/backup/backup.zip &> /dev/null
+rm -f /root/backup/backup.zip &> /dev/null
+sleep 1
+cd /root/backup
+sleep 1
+cp /root/backup/passwd /etc/ &> /dev/null
+sleep 1
+cp /root/backup/group /etc/ &> /dev/null
+sleep 1
+cp /root/backup/shadow /etc/ &> /dev/null
+sleep 1
+cp /root/backup/gshadow /etc/ &> /dev/null
+sleep 1
+cp /root/backup/chap-secrets /etc/ppp/ &> /dev/null
+sleep 1
+cp /root/backup/passwd1 /etc/ipsec.d/passwd &> /dev/null
+sleep 1
+cp /root/backup/ss.conf /etc/shadowsocks-libev/ss.conf &> /dev/null
+sleep 1
+cp -r /root/backup/ssnvpn-pro /var/lib/ &> /dev/null
+cp -r /root/backup/.acme.sh /root/ &> /dev/null
+cp -r /root/backup/ssnvpn /etc/ &> /dev/null
+cp -r /root/backup/xray /etc/ &> /dev/null
+cp -r /root/backup/public_html /home/vps/ &> /dev/null
+cp -r /root/backup/crontab /etc/ &> /dev/null
+cp -r /root/backup/cron.d /etc/ &> /dev/null
+rm -rf /root/backup &> /dev/null
+clear
+echo -e "${cyan}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}" | lolcat
+echo -e "$COLOR1${NC}  [ ${green}INFO${NC} ] • Done... Successfully - Script By Rerechan02."
+sleep 1
+rm -f /root/backup/backup.zip &> /dev/null
+echo -e "${cyan}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}" | lolcat
+echo ""
+read -n 1 -s -r -p "   Press any key to back on menu"
+menu
